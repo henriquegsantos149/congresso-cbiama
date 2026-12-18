@@ -29,8 +29,15 @@ export default async function handler(req, res) {
       utm_graduacao,
       utm_grad,
       utm_area_de_formacao,
-      utm_area
+      utm_area,
+      edicao
     } = req.body;
+
+    // Edição do congresso: define o prefixo de tag e de campos no ActiveCampaign.
+    // C2 = II CBIAMA (padrão, mantém o comportamento antigo); C3 = III CBIAMA.
+    const EDICOES = { C2: true, C3: true };
+    const ed = EDICOES[edicao] ? edicao : 'C2';
+    const prefix = `[${ed}][CBIAMA]`;
 
     if (!email) {
       return res.status(400).json({ error: 'Missing email field' });
@@ -61,9 +68,11 @@ export default async function handler(req, res) {
       console.warn('Erro ao carregar campos customizados do ActiveCampaign:', e);
     }
 
-    const getFieldId = (title, fallbackId) => {
-      const lower = title.trim().toLowerCase();
-      return fieldMap[lower] || fallbackId;
+    // Os IDs fixos valem só para os campos da C2. Para outras edições o campo
+    // precisa existir no ActiveCampaign com o mesmo nome; se não existir, é ignorado.
+    const getFieldId = (suffix, fallbackId) => {
+      const lower = `${prefix} ${suffix}`.trim().toLowerCase();
+      return fieldMap[lower] || (ed === 'C2' ? fallbackId : null);
     };
 
     // Map custom fields (fieldValues) com os IDs exatos de [C2][CBIAMA] no ActiveCampaign
@@ -71,51 +80,51 @@ export default async function handler(req, res) {
 
     // [C2][CBIAMA] UTM Term -> ID 908
     if (utm_term) {
-      const fieldId = getFieldId('[C2][CBIAMA] UTM Term', '908');
-      fieldValues.push({ field: fieldId, value: utm_term });
+      const fieldId = getFieldId('UTM Term', '908');
+      if (fieldId) fieldValues.push({ field: fieldId, value: utm_term });
     }
 
     // [C2][CBIAMA] UTM Possui Graduação -> ID 910
     const possuiGrad = utm_possui_graduacao || utm_graduacao || utm_grad;
     if (possuiGrad) {
-      const fieldId = getFieldId('[C2][CBIAMA] UTM Possui Graduação', '910');
-      fieldValues.push({ field: fieldId, value: possuiGrad });
+      const fieldId = getFieldId('UTM Possui Graduação', '910');
+      if (fieldId) fieldValues.push({ field: fieldId, value: possuiGrad });
     }
 
     // [C2][CBIAMA] UTM Área de Formação -> ID 911 (fallback para a área selecionada no form)
     const areaFormacao = utm_area_de_formacao || utm_area || area;
     if (areaFormacao) {
-      const fieldId = getFieldId('[C2][CBIAMA] UTM Área de Formação', '911');
-      fieldValues.push({ field: fieldId, value: areaFormacao });
+      const fieldId = getFieldId('UTM Área de Formação', '911');
+      if (fieldId) fieldValues.push({ field: fieldId, value: areaFormacao });
     }
 
     // [C2][CBIAMA] UTM Campaign -> ID 912
     if (utm_campaign) {
-      const fieldId = getFieldId('[C2][CBIAMA] UTM Campaign', '912');
-      fieldValues.push({ field: fieldId, value: utm_campaign });
+      const fieldId = getFieldId('UTM Campaign', '912');
+      if (fieldId) fieldValues.push({ field: fieldId, value: utm_campaign });
     }
 
     // [C2][CBIAMA] UTM Source -> ID 913
     if (utm_source) {
-      const fieldId = getFieldId('[C2][CBIAMA] UTM Source', '913');
-      fieldValues.push({ field: fieldId, value: utm_source });
+      const fieldId = getFieldId('UTM Source', '913');
+      if (fieldId) fieldValues.push({ field: fieldId, value: utm_source });
     }
 
     // [C2][CBIAMA] UTM Medium -> ID 914
     if (utm_medium) {
-      const fieldId = getFieldId('[C2][CBIAMA] UTM Medium', '914');
-      fieldValues.push({ field: fieldId, value: utm_medium });
+      const fieldId = getFieldId('UTM Medium', '914');
+      if (fieldId) fieldValues.push({ field: fieldId, value: utm_medium });
     }
 
     // [C2][CBIAMA] UTM Content -> ID 915
     if (utm_content) {
-      const fieldId = getFieldId('[C2][CBIAMA] UTM Content', '915');
-      fieldValues.push({ field: fieldId, value: utm_content });
+      const fieldId = getFieldId('UTM Content', '915');
+      if (fieldId) fieldValues.push({ field: fieldId, value: utm_content });
     }
 
     // [C2][CBIAMA] UTM Data de Inscrição -> ID 909
-    const dataInscricaoFieldId = getFieldId('[C2][CBIAMA] UTM Data de Inscrição', '909');
-    fieldValues.push({ field: dataInscricaoFieldId, value: new Date().toISOString() });
+    const dataInscricaoFieldId = getFieldId('UTM Data de Inscrição', '909');
+    if (dataInscricaoFieldId) fieldValues.push({ field: dataInscricaoFieldId, value: new Date().toISOString() });
 
     const contactPayload = {
       contact: {
@@ -147,8 +156,8 @@ export default async function handler(req, res) {
     console.log(`Contato sincronizado com sucesso. ID: ${contactId}`);
 
     // 2. Add Tag [C2][CBIAMA] Lead (ID: 488) to Contact
-    const targetTagName = '[C2][CBIAMA] Lead';
-    let tagId = '488';
+    const targetTagName = `${prefix} Lead`;
+    let tagId = ed === 'C2' ? '488' : null;
 
     try {
       const searchRes = await fetch(`${apiBase}/tags?search=${encodeURIComponent(targetTagName)}`, {
@@ -162,6 +171,21 @@ export default async function handler(req, res) {
       }
     } catch (errTagSearch) {
       console.warn('Erro ao buscar tag no ActiveCampaign:', errTagSearch);
+    }
+
+    // Cria a tag se ela ainda não existir (ex.: primeira inscrição da C3)
+    if (!tagId) {
+      try {
+        const createRes = await fetch(`${apiBase}/tags`, {
+          method: 'POST',
+          headers: { 'Api-Token': apiKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tag: { tag: targetTagName, tagType: 'contact', description: 'Lead do CBIAMA' } })
+        });
+        const createData = await createRes.json();
+        if (createData.tag) tagId = createData.tag.id;
+      } catch (errTagCreate) {
+        console.warn('Erro ao criar tag no ActiveCampaign:', errTagCreate);
+      }
     }
 
     if (tagId) {
