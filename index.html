@@ -1500,7 +1500,9 @@
       if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', { content_name: ingresso.nome, value: ingresso.preco, currency: 'BRL' });
       if (window.dataLayer) window.dataLayer.push({ event: 'initiate_checkout', ticketType: tipo, ticketPrice: ingresso.preco });
       const url = new URL(ingresso.checkout);
-      new URLSearchParams(window.location.search).forEach((v, k) => { if (!url.searchParams.has(k)) url.searchParams.set(k, v); });
+      new URLSearchParams(window.location.search).forEach((v, k) => { if (!url.searchParams.has(k.trim())) url.searchParams.set(k.trim(), v.trim()); });
+      const utms = getUtms();
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => { if (utms[k] && !url.searchParams.has(k)) url.searchParams.set(k, utms[k]); });
       window.location.href = url.toString();
       return true;
     }
@@ -1535,7 +1537,26 @@
           out['utm_' + field] = value;
         }
       }
+      // Guarda as UTMs da chegada para não perdê-las se a página for recarregada sem parâmetros
+      try {
+        if (Object.keys(out).length) sessionStorage.setItem('c3cbiama_utms', JSON.stringify(out));
+        else return JSON.parse(sessionStorage.getItem('c3cbiama_utms') || '{}');
+      } catch (e) {}
       return out;
+    }
+    getUtms();
+
+    // Webhook do Make: recebe todo cadastro da página (form-urlencoded)
+    const MAKE_WEBHOOK = 'https://hook.us1.make.com/w4nbxk2x369fa6m1jhexiu6bqdekvoga';
+    function enviarMake(payload) {
+      const body = new URLSearchParams();
+      Object.entries(payload).forEach(([k, v]) => body.append(k, v == null ? '' : String(v)));
+      body.append('data_inscricao', new Date().toISOString());
+      body.append('pagina', window.location.href);
+      try {
+        if (navigator.sendBeacon && navigator.sendBeacon(MAKE_WEBHOOK, body)) return;
+      } catch (e) {}
+      fetch(MAKE_WEBHOOK, { method: 'POST', mode: 'no-cors', keepalive: true, body }).catch(err => console.warn('Make:', err));
     }
 
     document.querySelectorAll('.registration-form').forEach(form => {
@@ -1566,6 +1587,8 @@
           utm_possui_graduacao: utms.utm_possui_graduacao || utms.utm_grad || utms.utm_graduacao || '',
           utm_area_de_formacao: utms.utm_area_de_formacao || utms.utm_area || ''
         };
+
+        enviarMake(payload);
 
         const acRequest = fetch('/api/subscribe', {
           method: 'POST',
