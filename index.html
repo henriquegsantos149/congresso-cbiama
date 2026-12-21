@@ -871,9 +871,16 @@
                 </div>
                 </div>
 
+<div class="group relative hidden area-outro-wrap">
+                  <label for="f-area-outro"
+                    class="block text-brand-white/40 font-semibold text-xs uppercase tracking-widest mb-1 group-focus-within:text-brand-teal transition-colors">Qual é a sua área?</label>
+                  <input type="text" id="f-area-outro" name="area_outro" placeholder="Escreva sua área de formação" maxlength="80"
+                    class="w-full bg-transparent border-b border-brand-white/20 py-2.5 text-brand-white placeholder-brand-white/10 focus:outline-none focus:border-brand-teal transition-all text-sm rounded-none">
+                </div>
+
                 <div class="group relative">
                   <label for="f-grad"
-                    class="block text-brand-white/40 font-semibold text-xs uppercase tracking-widest mb-1 group-focus-within:text-brand-teal transition-colors">Possui graduação?</label>
+                    class="block text-brand-white/40 font-semibold text-xs uppercase tracking-widest mb-1 group-focus-within:text-brand-teal transition-colors">Possui graduação completa?</label>
                   <div class="relative">
                     <select id="f-grad" name="graduacao" required
                       class="w-full bg-transparent border-b border-brand-white/20 py-2.5 text-brand-white focus:outline-none focus:border-brand-teal transition-all text-sm rounded-none appearance-none cursor-pointer">
@@ -1487,9 +1494,16 @@
                 </div>
                 </div>
 
+<div class="group relative hidden area-outro-wrap">
+                  <label for="m-area-outro"
+                    class="block text-brand-white/40 font-semibold text-xs uppercase tracking-widest mb-1 group-focus-within:text-brand-teal transition-colors">Qual é a sua área?</label>
+                  <input type="text" id="m-area-outro" name="area_outro" placeholder="Escreva sua área de formação" maxlength="80"
+                    class="w-full bg-transparent border-b border-brand-white/20 py-2.5 text-brand-white placeholder-brand-white/10 focus:outline-none focus:border-brand-teal transition-all text-sm rounded-none">
+                </div>
+
                 <div class="group relative">
                   <label for="m-grad"
-                    class="block text-brand-white/40 font-semibold text-xs uppercase tracking-widest mb-1 group-focus-within:text-brand-teal transition-colors">Possui graduação?</label>
+                    class="block text-brand-white/40 font-semibold text-xs uppercase tracking-widest mb-1 group-focus-within:text-brand-teal transition-colors">Possui graduação completa?</label>
                   <div class="relative">
                     <select id="m-grad" name="graduacao" required
                       class="w-full bg-transparent border-b border-brand-white/20 py-2.5 text-brand-white focus:outline-none focus:border-brand-teal transition-all text-sm rounded-none appearance-none cursor-pointer">
@@ -1613,13 +1627,15 @@
         errorEl.classList.add('hidden');
 
         const formData = new FormData(form);
+        const areaEscolhida = formData.get('area') || '';
+        const area = areaEscolhida === 'outro' ? (formData.get('area_outro') || '').trim() : areaEscolhida;
         const utms = getUtms();
         const payload = {
           edicao: EDICAO,
           name: formData.get('nome'),
           email: formData.get('email'),
           phone: formData.get('telefone'),
-          area: formData.get('area'),
+          area: area,
           ingresso: pendingTicket || '',
           utm_source: utms.utm_source || '',
           utm_medium: utms.utm_medium || '',
@@ -1627,7 +1643,7 @@
           utm_content: utms.utm_content || '',
           utm_term: utms.utm_term || '',
           utm_possui_graduacao: formData.get('graduacao') || utms.utm_possui_graduacao || utms.utm_grad || utms.utm_graduacao || '',
-          utm_area_de_formacao: utms.utm_area_de_formacao || utms.utm_area || formData.get('area') || ''
+          utm_area_de_formacao: area || utms.utm_area_de_formacao || utms.utm_area || ''
         };
 
         const ok = await enviarMake(payload);
@@ -1658,10 +1674,24 @@
           });
         }
         form.reset();
+        form.querySelectorAll('select[name="area"]').forEach(sel => sel.dispatchEvent(new Event('change')));
         leadEnviado = true;
         closeLeadModal();
         if (pendingTicket && irParaCheckout(pendingTicket)) return;
         openSuccessModal();
+      });
+    });
+
+    // ÁREA "OUTRO": abre um campo para a pessoa escrever a área
+    document.querySelectorAll('.registration-form select[name="area"]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        const form = sel.closest('form');
+        const wrap = form.querySelector('.area-outro-wrap');
+        const input = wrap.querySelector('input');
+        const outro = sel.value === 'outro';
+        wrap.classList.toggle('hidden', !outro);
+        input.required = outro;
+        if (outro) input.focus(); else input.value = '';
       });
     });
 
