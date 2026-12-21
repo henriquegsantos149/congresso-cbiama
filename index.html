@@ -1627,6 +1627,16 @@
         errorEl.classList.add('hidden');
 
         const formData = new FormData(form);
+
+        const telefone = validarTelefone(formData.get('telefone'));
+        if (!telefone) {
+          btn.disabled = false;
+          btnText.textContent = originalText;
+          errorEl.textContent = 'Confira seu WhatsApp: use DDD + número (ex.: 21912345678). Para número de fora do Brasil, comece com + e o código do país.';
+          errorEl.classList.remove('hidden');
+          form.querySelector('input[name="telefone"]').focus();
+          return;
+        }
         const areaEscolhida = formData.get('area') || '';
         const area = areaEscolhida === 'outro' ? (formData.get('area_outro') || '').trim() : areaEscolhida;
         const utms = getUtms();
@@ -1634,7 +1644,7 @@
           edicao: EDICAO,
           name: formData.get('nome'),
           email: formData.get('email'),
-          phone: formData.get('telefone'),
+          phone: telefone,
           area: area,
           ingresso: pendingTicket || '',
           utm_source: utms.utm_source || '',
@@ -1681,6 +1691,26 @@
         openSuccessModal();
       });
     });
+
+    // TELEFONE: Brasil = DDD + número (10 ou 11 dígitos, celular começa com 9);
+    // fora do Brasil = + código do país + número (8 a 15 dígitos). Devolve só dígitos
+    // (com + no internacional) ou null se for inválido.
+    function validarTelefone(valor) {
+      const bruto = String(valor || '').trim();
+      const digitos = bruto.replace(/\D/g, '');
+      if (bruto.startsWith('+')) {
+        if (digitos.startsWith('55')) return validarTelefone(digitos.slice(2));
+        return digitos.length >= 8 && digitos.length <= 15 ? '+' + digitos : null;
+      }
+      let nacional = digitos;
+      if ((nacional.length === 12 || nacional.length === 13) && nacional.startsWith('55')) nacional = nacional.slice(2);
+      if (nacional.startsWith('0')) nacional = nacional.slice(1);
+      const ddd = Number(nacional.slice(0, 2));
+      if (ddd < 11 || ddd > 99) return null;
+      if (nacional.length === 11 && nacional[2] === '9') return nacional;
+      if (nacional.length === 10 && /[2-5]/.test(nacional[2])) return nacional;
+      return null;
+    }
 
     // ÁREA "OUTRO": abre um campo para a pessoa escrever a área
     document.querySelectorAll('.registration-form select[name="area"]').forEach(sel => {
