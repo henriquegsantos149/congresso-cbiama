@@ -1481,7 +1481,7 @@
 
   <script>
     // ============================================================
-    // PRÉ-INSCRIÇÃO: ActiveCampaign + Google Sheets
+    // CADASTRO: ActiveCampaign + webhook do Make
     // ============================================================
     const EDICAO = 'C3';
 
@@ -1596,14 +1596,6 @@
           body: JSON.stringify(payload)
         });
 
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwbc5ij7lcYBMHABEuCMFlAZZLfXo_5pSH2hbT2TnwPVZWcU7tkMjdPtDfTcvFnr0u9Aw/exec';
-        const sheetsRequest = fetch(SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        }).catch(err => console.warn('Erro ao enviar para o Google Sheets:', err));
-
         let ok = false;
         try {
           const res = await acRequest;
@@ -1612,7 +1604,6 @@
         } catch (err) {
           console.error('ActiveCampaign:', err);
         }
-        await sheetsRequest;
 
         btn.disabled = false;
         btnText.textContent = originalText;
