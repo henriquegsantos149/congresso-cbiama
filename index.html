@@ -827,7 +827,7 @@
               <h2 class="text-brand-white font-semibold text-xs uppercase tracking-widest mb-4 flex items-center gap-3 border-b border-brand-white/10 pb-4">
                 <span>INSCRIÇÃO ONLINE</span>
               </h2>
-              <form action="/api/subscribe" method="POST" class="space-y-6 registration-form">
+              <form method="POST" class="space-y-6 registration-form">
                 <div class="group relative">
                   <label for="f-name"
                     class="block text-brand-white/40 font-semibold text-xs uppercase tracking-widest mb-1 group-focus-within:text-brand-teal transition-colors">Nome completo</label>
@@ -1424,7 +1424,7 @@
         <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
       <h2 id="lead-modal-title" class="text-brand-white font-semibold text-xs uppercase tracking-widest mb-4 border-b border-brand-white/10 pb-4">Preencha para continuar</h2>
-              <form action="/api/subscribe" method="POST" class="space-y-6 registration-form">
+              <form method="POST" class="space-y-6 registration-form">
                 <div class="group relative">
                   <label for="m-name"
                     class="block text-brand-white/40 font-semibold text-xs uppercase tracking-widest mb-1 group-focus-within:text-brand-teal transition-colors">Nome completo</label>
@@ -1481,7 +1481,7 @@
 
   <script>
     // ============================================================
-    // CADASTRO: ActiveCampaign + webhook do Make
+    // CADASTRO: webhook do Make (único destino dos dados)
     // ============================================================
     const EDICAO = 'C3';
 
@@ -1553,10 +1553,14 @@
       Object.entries(payload).forEach(([k, v]) => body.append(k, v == null ? '' : String(v)));
       body.append('data_inscricao', new Date().toISOString());
       body.append('pagina', window.location.href);
+      // Retorna true se o envio saiu do navegador. A resposta do Make não é legível
+      // daqui (outro domínio), então só dá para detectar falha de rede.
       try {
-        if (navigator.sendBeacon && navigator.sendBeacon(MAKE_WEBHOOK, body)) return;
+        if (navigator.sendBeacon && navigator.sendBeacon(MAKE_WEBHOOK, body)) return Promise.resolve(true);
       } catch (e) {}
-      fetch(MAKE_WEBHOOK, { method: 'POST', mode: 'no-cors', keepalive: true, body }).catch(err => console.warn('Make:', err));
+      return fetch(MAKE_WEBHOOK, { method: 'POST', mode: 'no-cors', keepalive: true, body })
+        .then(() => true)
+        .catch(err => { console.error('Make:', err); return false; });
     }
 
     document.querySelectorAll('.registration-form').forEach(form => {
@@ -1588,28 +1592,13 @@
           utm_area_de_formacao: utms.utm_area_de_formacao || utms.utm_area || ''
         };
 
-        enviarMake(payload);
-
-        const acRequest = fetch('/api/subscribe', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        let ok = false;
-        try {
-          const res = await acRequest;
-          ok = res.ok;
-          if (!ok) console.error('ActiveCampaign:', await res.text());
-        } catch (err) {
-          console.error('ActiveCampaign:', err);
-        }
+        const ok = await enviarMake(payload);
 
         btn.disabled = false;
         btnText.textContent = originalText;
 
         if (!ok) {
-          errorEl.textContent = 'Não conseguimos registrar sua pré-inscrição. Tente de novo em instantes ou fale com a equipe pelo WhatsApp.';
+          errorEl.textContent = 'Não conseguimos registrar seu cadastro. Tente de novo em instantes ou fale com a equipe pelo WhatsApp.';
           errorEl.classList.remove('hidden');
           return;
         }
