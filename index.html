@@ -1589,7 +1589,7 @@
           utm_content: utms.utm_content || '',
           utm_term: utms.utm_term || '',
           utm_possui_graduacao: utms.utm_possui_graduacao || utms.utm_grad || utms.utm_graduacao || '',
-          utm_area_de_formacao: utms.utm_area_de_formacao || utms.utm_area || ''
+          utm_area_de_formacao: utms.utm_area_de_formacao || utms.utm_area || formData.get('area') || ''
         };
 
         const ok = await enviarMake(payload);
