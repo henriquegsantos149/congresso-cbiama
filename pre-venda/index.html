@@ -799,10 +799,6 @@
 
             <div class="reveal mb-6 inline-block text-left bg-brand-deep/15 border border-brand-deep/50 rounded-2xl px-5 py-4 max-w-xl">
               <p class="text-brand-white text-sm sm:text-base leading-relaxed"><strong class="text-brand-teal">Oferta exclusiva para alunos da Ambiental Pro:</strong> como aluno(a), você recebeu um cupom de desconto na pré-venda. Use o cupom <button type="button" onclick="copiarCupom(this)" class="cupom-code font-black text-brand-white bg-brand-white/10 border border-dashed border-brand-teal rounded px-2 py-0.5 hover:bg-brand-white/20" title="Copiar cupom">PRECBIAMA</button> no checkout. <strong class="text-brand-white">Válido apenas até 31/12.</strong></p>
-              <div class="mt-4"><div class="cupom-timer mb-0">
-        <p class="text-brand-white/80 text-sm font-bold text-left mb-2" data-msg>O desconto vale apenas até 31/12, à meia-noite (horário de Brasília). Faltam:</p>
-        <div class="flex justify-start gap-2" data-relogio><div class="bg-brand-white/5 border border-brand-white/15 text-brand-white rounded-lg px-2 py-1.5 min-w-[3.2rem] text-center"><span data-u="d" class="block font-display font-bold text-xl sm:text-2xl leading-none">00</span><span class="block text-brand-white/50 text-[9px] font-bold uppercase tracking-widest mt-1">dias</span></div><div class="bg-brand-white/5 border border-brand-white/15 text-brand-white rounded-lg px-2 py-1.5 min-w-[3.2rem] text-center"><span data-u="h" class="block font-display font-bold text-xl sm:text-2xl leading-none">00</span><span class="block text-brand-white/50 text-[9px] font-bold uppercase tracking-widest mt-1">hrs</span></div><div class="bg-brand-white/5 border border-brand-white/15 text-brand-white rounded-lg px-2 py-1.5 min-w-[3.2rem] text-center"><span data-u="m" class="block font-display font-bold text-xl sm:text-2xl leading-none">00</span><span class="block text-brand-white/50 text-[9px] font-bold uppercase tracking-widest mt-1">min</span></div><div class="bg-brand-white/5 border border-brand-white/15 text-brand-white rounded-lg px-2 py-1.5 min-w-[3.2rem] text-center"><span data-u="s" class="block font-display font-bold text-xl sm:text-2xl leading-none">00</span><span class="block text-brand-white/50 text-[9px] font-bold uppercase tracking-widest mt-1">seg</span></div></div>
-      </div></div>
             </div>
 
             <h1 class="font-display leading-[1.05] text-brand-white mb-6 reveal"
@@ -1255,10 +1251,6 @@
               <li>Na página de pagamento, procure o campo de cupom.</li>
               <li>Aplique o cupom <strong class="cupom-code text-brand-dark">PRECBIAMA</strong> para receber o desconto da pré-venda.</li>
             </ol>
-            <div class="cupom-timer mb-6">
-        <p class="text-gray-600 text-sm font-bold text-left mb-2" data-msg>O desconto vale apenas até 31/12, à meia-noite (horário de Brasília). Faltam:</p>
-        <div class="flex justify-start gap-2" data-relogio><div class="bg-brand-dark text-brand-white rounded-lg px-2 py-1.5 min-w-[3.2rem] text-center"><span data-u="d" class="block font-display font-bold text-xl sm:text-2xl leading-none">00</span><span class="block text-brand-white/60 text-[9px] font-bold uppercase tracking-widest mt-1">dias</span></div><div class="bg-brand-dark text-brand-white rounded-lg px-2 py-1.5 min-w-[3.2rem] text-center"><span data-u="h" class="block font-display font-bold text-xl sm:text-2xl leading-none">00</span><span class="block text-brand-white/60 text-[9px] font-bold uppercase tracking-widest mt-1">hrs</span></div><div class="bg-brand-dark text-brand-white rounded-lg px-2 py-1.5 min-w-[3.2rem] text-center"><span data-u="m" class="block font-display font-bold text-xl sm:text-2xl leading-none">00</span><span class="block text-brand-white/60 text-[9px] font-bold uppercase tracking-widest mt-1">min</span></div><div class="bg-brand-dark text-brand-white rounded-lg px-2 py-1.5 min-w-[3.2rem] text-center"><span data-u="s" class="block font-display font-bold text-xl sm:text-2xl leading-none">00</span><span class="block text-brand-white/60 text-[9px] font-bold uppercase tracking-widest mt-1">seg</span></div></div>
-      </div>
             <div class="flex flex-wrap items-center gap-3">
               <span class="cupom-code font-black text-2xl text-brand-dark bg-[#F2F2F2] border border-dashed border-brand-teal rounded-lg px-4 py-2">PRECBIAMA</span>
               <button type="button" onclick="copiarCupom(this)" class="brand-gradient-bg text-white font-extrabold text-xs uppercase tracking-widest px-5 py-3 rounded-lg shadow hover:-translate-y-0.5 transition-all">Copiar cupom</button>
@@ -1528,6 +1520,20 @@
   </div>
 
   <!-- ============================================================
+       FAIXA AMARELA DO ÚLTIMO DIA (só em 31/12, controlada por JS)
+  ============================================================ -->
+  <div id="faixa-ultimo-dia" class="hidden fixed bottom-0 inset-x-0 z-[90] bg-[#FFD60A] text-[#010A15] shadow-[0_-6px_20px_rgba(0,0,0,0.25)]" role="status" aria-live="off">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-center">
+      <p class="font-extrabold text-sm sm:text-base leading-snug"><span class="uppercase tracking-wider">Último dia:</span> o desconto da pré-venda vale apenas até a meia-noite (horário de Brasília).</p>
+      <div class="flex items-center gap-3">
+        <span class="text-xs font-bold uppercase tracking-widest">Faltam</span>
+        <span id="faixa-tempo" class="font-display font-black text-2xl sm:text-3xl tabular-nums leading-none">00:00:00</span>
+        <a href="#ingressos" class="bg-[#010A15] text-[#FFD60A] font-extrabold text-xs uppercase tracking-widest px-4 py-2.5 rounded-lg hover:opacity-90">Usar cupom</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
        POP-UP DO CUPOM E LEMBRETE PÓS-CADASTRO (pré-venda)
   ============================================================ -->
   <div id="cupom-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 sm:p-6"
@@ -1540,10 +1546,6 @@
       <h2 id="cupom-modal-title" class="font-display font-black text-brand-white uppercase tracking-tight mb-4" style="font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.1;">Você recebeu um cupom de desconto exclusivo para alunos</h2>
       <p class="text-brand-white/75 text-base sm:text-lg leading-relaxed mb-6">Como aluno(a) da Ambiental Pro, você tem acesso à pré-venda do III CBIAMA. O cupom vale <strong class="text-brand-white">apenas até 31/12</strong>.</p>
       <p class="text-brand-white text-base sm:text-lg leading-relaxed mb-6">Com ele, o <strong>Ingresso Básico</strong> sai de <span class="line-through text-brand-white/50">R$&nbsp;147,00</span> por <strong class="text-brand-teal">R$&nbsp;97,00</strong> e o <strong>Ingresso Completo</strong> de <span class="line-through text-brand-white/50">R$&nbsp;197,00</span> por <strong class="text-brand-teal">R$&nbsp;147,00</strong>.</p>
-      <div class="cupom-timer mb-6">
-        <p class="text-brand-white/80 text-sm font-bold text-center mb-2" data-msg>O desconto vale apenas até 31/12, à meia-noite (horário de Brasília). Faltam:</p>
-        <div class="flex justify-center gap-2" data-relogio><div class="bg-brand-white/5 border border-brand-white/15 text-brand-white rounded-lg px-2 py-1.5 min-w-[3.2rem] text-center"><span data-u="d" class="block font-display font-bold text-xl sm:text-2xl leading-none">00</span><span class="block text-brand-white/50 text-[9px] font-bold uppercase tracking-widest mt-1">dias</span></div><div class="bg-brand-white/5 border border-brand-white/15 text-brand-white rounded-lg px-2 py-1.5 min-w-[3.2rem] text-center"><span data-u="h" class="block font-display font-bold text-xl sm:text-2xl leading-none">00</span><span class="block text-brand-white/50 text-[9px] font-bold uppercase tracking-widest mt-1">hrs</span></div><div class="bg-brand-white/5 border border-brand-white/15 text-brand-white rounded-lg px-2 py-1.5 min-w-[3.2rem] text-center"><span data-u="m" class="block font-display font-bold text-xl sm:text-2xl leading-none">00</span><span class="block text-brand-white/50 text-[9px] font-bold uppercase tracking-widest mt-1">min</span></div><div class="bg-brand-white/5 border border-brand-white/15 text-brand-white rounded-lg px-2 py-1.5 min-w-[3.2rem] text-center"><span data-u="s" class="block font-display font-bold text-xl sm:text-2xl leading-none">00</span><span class="block text-brand-white/50 text-[9px] font-bold uppercase tracking-widest mt-1">seg</span></div></div>
-      </div>
       <div class="flex flex-wrap items-center justify-center gap-3 mb-3">
         <span class="cupom-code font-black text-2xl sm:text-3xl text-brand-white bg-brand-white/5 border-2 border-dashed border-brand-teal rounded-xl px-5 py-3">PRECBIAMA</span>
         <button type="button" onclick="copiarCupom(this)" class="bg-brand-white/10 hover:bg-brand-white/20 text-brand-white font-extrabold text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all">Copiar cupom</button>
@@ -1560,10 +1562,6 @@
       </button>
       <h2 id="lembrete-modal-title" class="font-display font-black text-brand-white uppercase tracking-tight mb-4" style="font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.1;">Cadastro confirmado</h2>
       <p class="text-brand-white/75 text-base sm:text-lg leading-relaxed mb-6">Agora é só garantir sua vaga. <strong class="text-brand-white">Na página de pagamento, aplique o seu cupom de pré-venda</strong> para receber o desconto:</p>
-      <div class="cupom-timer mb-6">
-        <p class="text-brand-white/80 text-sm font-bold text-center mb-2" data-msg>O desconto vale apenas até 31/12, à meia-noite (horário de Brasília). Faltam:</p>
-        <div class="flex justify-center gap-2" data-relogio><div class="bg-brand-white/5 border border-brand-white/15 text-brand-white rounded-lg px-2 py-1.5 min-w-[3.2rem] text-center"><span data-u="d" class="block font-display font-bold text-xl sm:text-2xl leading-none">00</span><span class="block text-brand-white/50 text-[9px] font-bold uppercase tracking-widest mt-1">dias</span></div><div class="bg-brand-white/5 border border-brand-white/15 text-brand-white rounded-lg px-2 py-1.5 min-w-[3.2rem] text-center"><span data-u="h" class="block font-display font-bold text-xl sm:text-2xl leading-none">00</span><span class="block text-brand-white/50 text-[9px] font-bold uppercase tracking-widest mt-1">hrs</span></div><div class="bg-brand-white/5 border border-brand-white/15 text-brand-white rounded-lg px-2 py-1.5 min-w-[3.2rem] text-center"><span data-u="m" class="block font-display font-bold text-xl sm:text-2xl leading-none">00</span><span class="block text-brand-white/50 text-[9px] font-bold uppercase tracking-widest mt-1">min</span></div><div class="bg-brand-white/5 border border-brand-white/15 text-brand-white rounded-lg px-2 py-1.5 min-w-[3.2rem] text-center"><span data-u="s" class="block font-display font-bold text-xl sm:text-2xl leading-none">00</span><span class="block text-brand-white/50 text-[9px] font-bold uppercase tracking-widest mt-1">seg</span></div></div>
-      </div>
       <div class="flex flex-wrap items-center justify-center gap-3 mb-3">
         <span class="cupom-code font-black text-2xl sm:text-3xl text-brand-white bg-brand-white/5 border-2 border-dashed border-brand-teal rounded-xl px-5 py-3">PRECBIAMA</span>
         <button type="button" onclick="copiarCupom(this)" class="bg-brand-white/10 hover:bg-brand-white/20 text-brand-white font-extrabold text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all">Copiar cupom</button>
@@ -1969,23 +1967,23 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // CRONÔMETRO DO CUPOM: válido até 31/12/2026, meia-noite (horário de Brasília)
+    // FAIXA DO ÚLTIMO DIA: aparece só em 31/12 (horário de Brasília) e some à meia-noite
+    const INICIO_ULTIMO_DIA = new Date('2026-12-31T00:00:00-03:00').getTime();
     const FIM_CUPOM = new Date('2027-01-01T00:00:00-03:00').getTime();
-    function updateCupomTimer() {
-      const diff = FIM_CUPOM - Date.now();
+    const faixa = document.getElementById('faixa-ultimo-dia');
+    function updateFaixa() {
+      const agora = Date.now();
+      const ativo = agora >= INICIO_ULTIMO_DIA && agora < FIM_CUPOM;
+      faixa.classList.toggle('hidden', !ativo);
+      document.body.style.paddingBottom = ativo ? faixa.offsetHeight + 'px' : '';
+      if (!ativo) return;
+      const diff = FIM_CUPOM - agora;
       const pad = (n) => String(n).padStart(2, '0');
-      document.querySelectorAll('.cupom-timer').forEach(el => {
-        if (diff <= 0) {
-          el.querySelector('[data-msg]').textContent = 'O prazo do cupom de pré-venda terminou em 31/12, à meia-noite (horário de Brasília).';
-          el.querySelector('[data-relogio]').classList.add('hidden');
-          return;
-        }
-        const v = { d: Math.floor(diff / 864e5), h: Math.floor(diff % 864e5 / 36e5), m: Math.floor(diff % 36e5 / 6e4), s: Math.floor(diff % 6e4 / 1e3) };
-        el.querySelectorAll('[data-u]').forEach(span => { span.textContent = pad(v[span.dataset.u]); });
-      });
+      document.getElementById('faixa-tempo').textContent =
+        pad(Math.floor(diff / 36e5)) + ':' + pad(Math.floor(diff % 36e5 / 6e4)) + ':' + pad(Math.floor(diff % 6e4 / 1e3));
     }
-    updateCupomTimer();
-    setInterval(updateCupomTimer, 1000);
+    updateFaixa();
+    setInterval(updateFaixa, 1000);
 
     // MODAL
     const successModal = document.getElementById('success-modal');
