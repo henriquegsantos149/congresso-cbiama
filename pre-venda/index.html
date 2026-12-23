@@ -798,7 +798,7 @@
 
 
             <div class="reveal mb-6 inline-block text-left bg-brand-deep/15 border border-brand-deep/50 rounded-2xl px-5 py-4 max-w-xl">
-              <p class="text-brand-white text-sm sm:text-base leading-relaxed"><strong class="text-brand-teal">Pré-venda:</strong> desconto exclusivo para quem tem acesso a esta página. Aplique o cupom <button type="button" onclick="copiarCupom(this)" class="cupom-code font-black text-brand-white bg-brand-white/10 border border-dashed border-brand-teal rounded px-2 py-0.5 hover:bg-brand-white/20" title="Copiar cupom">PRECBIAMA</button> no checkout.</p>
+              <p class="text-brand-white text-sm sm:text-base leading-relaxed"><strong class="text-brand-teal">Você foi selecionado(a)</strong> para receber um cupom de desconto exclusivo da pré-venda. Use o cupom <button type="button" onclick="copiarCupom(this)" class="cupom-code font-black text-brand-white bg-brand-white/10 border border-dashed border-brand-teal rounded px-2 py-0.5 hover:bg-brand-white/20" title="Copiar cupom">PRECBIAMA</button> no checkout. <strong class="text-brand-white">Válido apenas até 31/01.</strong></p>
             </div>
 
             <h1 class="font-display leading-[1.05] text-brand-white mb-6 reveal"
@@ -1244,7 +1244,8 @@
           <p class="text-gray-600 text-lg max-w-2xl mx-auto font-medium">Os dois ingressos incluem as palestras ao vivo, a oficina prática e o certificado.</p>
           <div class="mt-8 max-w-2xl mx-auto bg-white border-2 border-dashed border-brand-teal rounded-2xl p-6 sm:p-8 text-left shadow-md">
             <p class="text-brand-teal font-extrabold text-xs uppercase tracking-widest mb-2">Pré-venda</p>
-            <p class="text-brand-dark font-bold text-lg sm:text-xl leading-snug mb-4">A pré-venda é uma ação com desconto exclusivo para quem tem acesso a esta página.</p>
+            <p class="text-brand-dark font-bold text-lg sm:text-xl leading-snug mb-2">Você foi selecionado(a) para receber um cupom de desconto.</p>
+            <p class="text-gray-600 text-base leading-relaxed mb-4">A pré-venda é uma ação com desconto exclusivo para quem tem acesso a esta página. O cupom vale <strong class="text-brand-dark">apenas até 31/01</strong>.</p>
             <ol class="list-decimal pl-5 space-y-2 text-gray-700 text-base mb-6">
               <li>Escolha o seu ingresso abaixo e preencha seus dados.</li>
               <li>Na página de pagamento, procure o campo de cupom.</li>
@@ -1264,7 +1265,7 @@
             <h3 class="text-brand-white text-xl font-bold mb-2">Ingresso Básico</h3>
             <div class="mb-6">
               <span class="font-display font-bold text-brand-white" style="font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1;">R$ 147</span><span class="text-brand-white/40 text-sm font-bold">,00</span>
-              <p class="text-brand-teal text-xs font-bold mt-2">Valor sem cupom. O desconto entra ao aplicar PRECBIAMA no checkout.</p>
+              <p class="text-brand-teal text-xs font-bold mt-2">Valor sem cupom. Aplique PRECBIAMA no checkout até 31/01.</p>
             </div>
             <ul class="space-y-3 mb-8 text-left">
               <li class="flex items-center gap-3 text-brand-white/90 font-bold text-xs uppercase tracking-wider">
@@ -1293,7 +1294,7 @@
             <h3 class="text-brand-white text-xl font-bold mb-2">Ingresso Completo</h3>
             <div class="mb-6">
               <span class="font-display font-bold text-brand-white" style="font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1;">R$ 197</span><span class="text-brand-white/40 text-sm font-bold">,00</span>
-              <p class="text-brand-teal text-xs font-bold mt-2">Valor sem cupom. O desconto entra ao aplicar PRECBIAMA no checkout.</p>
+              <p class="text-brand-teal text-xs font-bold mt-2">Valor sem cupom. Aplique PRECBIAMA no checkout até 31/01.</p>
             </div>
             <ul class="space-y-3 mb-8 text-left">
               <li class="flex items-center gap-3 text-brand-white/90 font-bold text-xs uppercase tracking-wider">
@@ -1428,7 +1429,7 @@
               </div>
             </button>
             <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300">
-              <p class="px-6 pb-4 text-brand-white/70 text-base leading-relaxed pt-1">Escolha seu ingresso, preencha seus dados e, na página de pagamento, aplique o cupom <strong class="text-brand-teal">PRECBIAMA</strong>. O desconto é exclusivo para quem tem acesso a esta página.</p>
+              <p class="px-6 pb-4 text-brand-white/70 text-base leading-relaxed pt-1">Escolha seu ingresso, preencha seus dados e, na página de pagamento, aplique o cupom <strong class="text-brand-teal">PRECBIAMA</strong>. O desconto é exclusivo para quem tem acesso a esta página e o cupom vale apenas até 31/01.</p>
             </div>
           </div>
           <div class="faq-item reveal bg-brand-white/5 signature-shape border border-brand-white/10 overflow-hidden hover:border-brand-teal/30 transition-all shadow-sm">
@@ -1504,8 +1505,50 @@
         </svg>
       </button>
       <h2 id="modal-title" class="font-display font-bold text-brand-white text-3xl sm:text-4xl mb-6 uppercase tracking-tight">Cadastro confirmado</h2>
-      <p class="text-brand-white/70 text-lg font-medium mb-8">Você vai receber as novidades do III CBIAMA. Para garantir sua vaga com o desconto da pré-venda, escolha seu ingresso e aplique o cupom <strong class="cupom-code text-brand-teal">PRECBIAMA</strong> no checkout.</p>
-      <button onclick="closeSuccessModal()" class="px-8 py-4 brand-gradient-bg text-brand-white font-extrabold text-xs uppercase tracking-widest rounded-xl">Fechar</button>
+      <p class="text-brand-white/70 text-lg font-medium mb-6">Você vai receber as novidades do III CBIAMA. Não esqueça: você foi selecionado(a) para a pré-venda. Para garantir sua vaga com desconto, escolha seu ingresso e aplique o cupom abaixo no checkout.</p>
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-3">
+        <span class="cupom-code font-black text-2xl sm:text-3xl text-brand-white bg-brand-white/5 border-2 border-dashed border-brand-teal rounded-xl px-5 py-3">PRECBIAMA</span>
+        <button type="button" onclick="copiarCupom(this)" class="bg-brand-white/10 hover:bg-brand-white/20 text-brand-white font-extrabold text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all">Copiar cupom</button>
+      </div>
+      <p class="text-brand-white/50 text-sm mb-8">Válido apenas até 31/01.</p>
+      <button onclick="closeSuccessModal(); document.getElementById('ingressos').scrollIntoView({behavior:'smooth'});" class="px-8 py-4 brand-gradient-bg text-brand-white font-extrabold text-xs uppercase tracking-widest rounded-xl">Escolher meu ingresso</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       POP-UP DO CUPOM E LEMBRETE PÓS-CADASTRO (pré-venda)
+  ============================================================ -->
+  <div id="cupom-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 sm:p-6"
+    style="background: rgba(1, 10, 21, 0.9); backdrop-filter: blur(12px);" role="dialog" aria-modal="true" aria-labelledby="cupom-modal-title">
+    <div class="bg-brand-dark signature-shape max-w-lg w-full p-8 sm:p-12 border-2 border-brand-deep/60 shadow-2xl relative text-center max-h-[92vh] overflow-y-auto">
+      <button onclick="fecharCupomModal(false)" class="absolute top-5 right-5 text-brand-white/40 hover:text-brand-white transition-colors" aria-label="Fechar">
+        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <p class="inline-block brand-gradient-bg text-brand-white font-extrabold text-[10px] px-4 py-1.5 rounded-full uppercase tracking-widest mb-5">Pré-venda exclusiva</p>
+      <h2 id="cupom-modal-title" class="font-display font-black text-brand-white uppercase tracking-tight mb-4" style="font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.1;">Você foi selecionado(a) para receber um cupom de desconto</h2>
+      <p class="text-brand-white/75 text-base sm:text-lg leading-relaxed mb-6">Este cupom é exclusivo para quem tem acesso a esta página e vale <strong class="text-brand-white">apenas até 31/01</strong>.</p>
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-3">
+        <span class="cupom-code font-black text-2xl sm:text-3xl text-brand-white bg-brand-white/5 border-2 border-dashed border-brand-teal rounded-xl px-5 py-3">PRECBIAMA</span>
+        <button type="button" onclick="copiarCupom(this)" class="bg-brand-white/10 hover:bg-brand-white/20 text-brand-white font-extrabold text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all">Copiar cupom</button>
+      </div>
+      <p class="text-brand-white/50 text-sm mb-7">Na página de pagamento, aplique o cupom no campo de cupom.</p>
+      <button onclick="fecharCupomModal(true)" class="w-full py-4 brand-gradient-bg text-brand-white font-extrabold text-xs uppercase tracking-widest rounded-xl shadow-lg hover:-translate-y-1 transition-all">Quero usar meu cupom</button>
+    </div>
+  </div>
+  <div id="lembrete-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 sm:p-6"
+    style="background: rgba(1, 10, 21, 0.9); backdrop-filter: blur(12px);" role="dialog" aria-modal="true" aria-labelledby="lembrete-modal-title">
+    <div class="bg-brand-dark signature-shape max-w-lg w-full p-8 sm:p-12 border-2 border-brand-deep/60 shadow-2xl relative text-center max-h-[92vh] overflow-y-auto">
+      <button onclick="fecharModal(lembreteModal)" class="absolute top-5 right-5 text-brand-white/40 hover:text-brand-white transition-colors" aria-label="Fechar">
+        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <h2 id="lembrete-modal-title" class="font-display font-black text-brand-white uppercase tracking-tight mb-4" style="font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.1;">Cadastro confirmado</h2>
+      <p class="text-brand-white/75 text-base sm:text-lg leading-relaxed mb-6">Agora é só garantir sua vaga. <strong class="text-brand-white">Na página de pagamento, aplique o seu cupom de pré-venda</strong> para receber o desconto:</p>
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-3">
+        <span class="cupom-code font-black text-2xl sm:text-3xl text-brand-white bg-brand-white/5 border-2 border-dashed border-brand-teal rounded-xl px-5 py-3">PRECBIAMA</span>
+        <button type="button" onclick="copiarCupom(this)" class="bg-brand-white/10 hover:bg-brand-white/20 text-brand-white font-extrabold text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all">Copiar cupom</button>
+      </div>
+      <p class="text-brand-white/50 text-sm mb-7">Válido apenas até 31/01.</p>
+      <button onclick="seguirParaPagamento(this)" class="w-full py-4 brand-gradient-bg text-brand-white font-extrabold text-xs uppercase tracking-widest rounded-xl shadow-lg hover:-translate-y-1 transition-all">Copiar cupom e ir para o pagamento</button>
     </div>
   </div>
 
@@ -1520,7 +1563,7 @@
       </button>
       <h2 id="lead-modal-title" class="text-brand-white font-semibold text-xs uppercase tracking-widest mb-4 border-b border-brand-white/10 pb-4">Preencha para continuar</h2>
       <div class="mb-5 bg-brand-deep/15 border border-brand-deep/50 rounded-xl px-4 py-3">
-        <p class="text-brand-white text-sm leading-relaxed">Na página de pagamento, aplique o cupom <strong class="cupom-code text-brand-teal">PRECBIAMA</strong> para receber o desconto da pré-venda.</p>
+        <p class="text-brand-white text-sm leading-relaxed">Na página de pagamento, aplique o cupom <strong class="cupom-code text-brand-teal">PRECBIAMA</strong> para receber o desconto da pré-venda. Válido apenas até 31/01.</p>
       </div>
               <form method="POST" class="space-y-6 registration-form">
                 <div class="group relative">
@@ -1644,7 +1687,7 @@
       try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(CUPOM).catch(() => {}); } catch (e) {}
       pendingTicket = tipo;
       if (leadEnviado) {
-        if (!irParaCheckout(tipo)) openSuccessModal();
+        abrirLembrete();
         return;
       }
       openLeadModal();
@@ -1769,8 +1812,11 @@
         form.querySelectorAll('select[name="area"]').forEach(sel => sel.dispatchEvent(new Event('change')));
         leadEnviado = true;
         closeLeadModal();
-        if (pendingTicket && irParaCheckout(pendingTicket)) return;
-        openSuccessModal();
+        if (pendingTicket && INGRESSOS[pendingTicket] && INGRESSOS[pendingTicket].checkout) {
+          setTimeout(abrirLembrete, 320);
+          return;
+        }
+        setTimeout(openSuccessModal, 320);
       });
     });
 
@@ -1918,8 +1964,42 @@
         document.body.style.overflow = '';
       }, 300);
     }
+    // POP-UP DO CUPOM E LEMBRETE
+    const cupomModal = document.getElementById('cupom-modal');
+    const lembreteModal = document.getElementById('lembrete-modal');
+    function abrirModal(el) {
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function fecharModal(el) {
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    function fecharCupomModal(irParaIngressos) {
+      fecharModal(cupomModal);
+      if (irParaIngressos) document.getElementById('ingressos').scrollIntoView({ behavior: 'smooth' });
+    }
+    function abrirLembrete() {
+      abrirModal(lembreteModal);
+      if (window.dataLayer) window.dataLayer.push({ event: 'cupom_lembrete_visto', cupom: CUPOM });
+    }
+    function seguirParaPagamento(btn) {
+      copiarCupom(btn);
+      if (!irParaCheckout(pendingTicket)) { fecharModal(lembreteModal); openSuccessModal(); }
+    }
+    setTimeout(() => {
+      try { if (sessionStorage.getItem('c3cbiama_popup_cupom')) return; sessionStorage.setItem('c3cbiama_popup_cupom', '1'); } catch (e) {}
+      if (!leadModal.classList.contains('hidden') || !successModal.classList.contains('hidden')) return;
+      abrirModal(cupomModal);
+      if (window.dataLayer) window.dataLayer.push({ event: 'cupom_popup_visto', cupom: CUPOM });
+    }, 1500);
+
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
+      if (!cupomModal.classList.contains('hidden')) fecharModal(cupomModal);
+      if (!lembreteModal.classList.contains('hidden')) fecharModal(lembreteModal);
       if (!successModal.classList.contains('hidden')) closeSuccessModal();
       if (!leadModal.classList.contains('hidden')) closeLeadModal();
     });
