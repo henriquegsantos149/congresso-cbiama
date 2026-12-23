@@ -9,6 +9,7 @@
     { "source": "/brasil/:path*", "destination": "/", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/pesquisa", "destination": "/pesquisa/index.html" }
+    { "source": "/pesquisa", "destination": "/pesquisa/index.html" },
+    { "source": "/pre-venda", "destination": "/pre-venda/index.html" }
   ]
 }

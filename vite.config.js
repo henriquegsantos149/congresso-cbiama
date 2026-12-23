@@ -14,6 +14,7 @@ export default defineConfig({
           if (req.url === '/pesquisa') req.url = '/pesquisa/';
           if (req.url === '/sp') req.url = '/sp/';
           if (req.url === '/brasil') req.url = '/brasil/';
+          if (req.url === '/pre-venda') req.url = '/pre-venda/';
           next();
         });
       }
@@ -25,7 +26,8 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         sp: resolve(__dirname, 'sp/index.html'),
         brasil: resolve(__dirname, 'brasil/index.html'),
-        pesquisa: resolve(__dirname, 'pesquisa/index.html')
+        pesquisa: resolve(__dirname, 'pesquisa/index.html'),
+        preVenda: resolve(__dirname, 'pre-venda/index.html')
       }
     }
   }
