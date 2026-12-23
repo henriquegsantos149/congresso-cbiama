@@ -1264,8 +1264,10 @@
             <p class="font-bold text-brand-deep text-xs uppercase tracking-widest mb-3 mt-2">Sem gravação</p>
             <h3 class="text-brand-white text-xl font-bold mb-2">Ingresso Básico</h3>
             <div class="mb-6">
-              <span class="font-display font-bold text-brand-white" style="font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1;">R$ 147</span><span class="text-brand-white/40 text-sm font-bold">,00</span>
-              <p class="text-brand-teal text-xs font-bold mt-2">Valor sem cupom. Aplique PRECBIAMA no checkout até 31/01.</p>
+              <p class="text-brand-white/50 text-sm font-bold mb-1">De <span class="line-through">R$&nbsp;147,00</span></p>
+              <p class="text-brand-white/70 text-xs font-bold uppercase tracking-wider mb-1">Por</p>
+              <span class="font-display font-bold text-brand-white" style="font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1;">R$ 97</span><span class="text-brand-white/40 text-sm font-bold">,00</span><span class="text-brand-white/60 text-sm font-bold"> à vista</span>
+              <p class="text-brand-teal text-xs font-bold mt-2">Com o cupom PRECBIAMA, aplicado no checkout. Válido até 31/01.</p>
             </div>
             <ul class="space-y-3 mb-8 text-left">
               <li class="flex items-center gap-3 text-brand-white/90 font-bold text-xs uppercase tracking-wider">
@@ -1293,8 +1295,10 @@
             <p class="font-bold text-brand-deep text-xs uppercase tracking-widest mb-3 mt-2">Ao vivo + gravação</p>
             <h3 class="text-brand-white text-xl font-bold mb-2">Ingresso Completo</h3>
             <div class="mb-6">
-              <span class="font-display font-bold text-brand-white" style="font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1;">R$ 197</span><span class="text-brand-white/40 text-sm font-bold">,00</span>
-              <p class="text-brand-teal text-xs font-bold mt-2">Valor sem cupom. Aplique PRECBIAMA no checkout até 31/01.</p>
+              <p class="text-brand-white/50 text-sm font-bold mb-1">De <span class="line-through">R$&nbsp;197,00</span></p>
+              <p class="text-brand-white/70 text-xs font-bold uppercase tracking-wider mb-1">Por</p>
+              <span class="font-display font-bold text-brand-white" style="font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1;">R$ 147</span><span class="text-brand-white/40 text-sm font-bold">,00</span><span class="text-brand-white/60 text-sm font-bold"> à vista</span>
+              <p class="text-brand-teal text-xs font-bold mt-2">Com o cupom PRECBIAMA, aplicado no checkout. Válido até 31/01.</p>
             </div>
             <ul class="space-y-3 mb-8 text-left">
               <li class="flex items-center gap-3 text-brand-white/90 font-bold text-xs uppercase tracking-wider">
@@ -1527,6 +1531,7 @@
       <p class="inline-block brand-gradient-bg text-brand-white font-extrabold text-[10px] px-4 py-1.5 rounded-full uppercase tracking-widest mb-5">Pré-venda exclusiva</p>
       <h2 id="cupom-modal-title" class="font-display font-black text-brand-white uppercase tracking-tight mb-4" style="font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.1;">Você foi selecionado(a) para receber um cupom de desconto</h2>
       <p class="text-brand-white/75 text-base sm:text-lg leading-relaxed mb-6">Este cupom é exclusivo para quem tem acesso a esta página e vale <strong class="text-brand-white">apenas até 31/01</strong>.</p>
+      <p class="text-brand-white text-base sm:text-lg leading-relaxed mb-6">Com ele, o <strong>Ingresso Básico</strong> sai de <span class="line-through text-brand-white/50">R$&nbsp;147,00</span> por <strong class="text-brand-teal">R$&nbsp;97,00</strong> e o <strong>Ingresso Completo</strong> de <span class="line-through text-brand-white/50">R$&nbsp;197,00</span> por <strong class="text-brand-teal">R$&nbsp;147,00</strong>.</p>
       <div class="flex flex-wrap items-center justify-center gap-3 mb-3">
         <span class="cupom-code font-black text-2xl sm:text-3xl text-brand-white bg-brand-white/5 border-2 border-dashed border-brand-teal rounded-xl px-5 py-3">PRECBIAMA</span>
         <button type="button" onclick="copiarCupom(this)" class="bg-brand-white/10 hover:bg-brand-white/20 text-brand-white font-extrabold text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all">Copiar cupom</button>
@@ -1655,8 +1660,8 @@
     // Links de checkout da Voomp (central de links, item 4). Enquanto estiverem
     // vazios, o botão do ingresso só capta o lead.
     const INGRESSOS = {
-      basico:   { nome: 'Ingresso Básico',   preco: 147, checkout: 'https://pay.voompcreators.com.br/XQycDzCupXNyZxpx/offer/mnIi13' },
-      completo: { nome: 'Ingresso Completo', preco: 197, checkout: 'https://pay.voompcreators.com.br/XQycDzCupXNyZxpx/offer/Sc0PzM' }
+      basico:   { nome: 'Ingresso Básico',   preco: 97, checkout: 'https://pay.voompcreators.com.br/XQycDzCupXNyZxpx/offer/mnIi13' },
+      completo: { nome: 'Ingresso Completo', preco: 147, checkout: 'https://pay.voompcreators.com.br/XQycDzCupXNyZxpx/offer/Sc0PzM' }
     };
     let pendingTicket = null;
     let leadEnviado = false;
