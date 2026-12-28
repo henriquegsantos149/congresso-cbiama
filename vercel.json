@@ -10,6 +10,7 @@
   ],
   "rewrites": [
     { "source": "/pesquisa", "destination": "/pesquisa/index.html" },
-    { "source": "/pre-venda", "destination": "/pre-venda/index.html" }
+    { "source": "/pre-venda", "destination": "/index.html" },
+    { "source": "/pre-venda/", "destination": "/index.html" }
   ]
 }
